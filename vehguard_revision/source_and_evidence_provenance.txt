@@ -1,0 +1,45 @@
+VEHGUARD LAB — EVIDENCE AND SOURCE PROVENANCE
+2026-12-08
+Source archive available for inspection: VehGuard_Lab_v3.0_Research_Validation_Fix.zip
+Archive SHA256: 8985826c0eff276be07020638a899f085d392cc56cf873161d2d989f16a212e9
+Archive is a candidate source snapshot; its hash does not establish the exact build executed by the operator. Git commit, runtime Node version, hardware and build mode are not confirmed. package.json declares version 3.0.0 and Node 24.x as target, not actual runtime.
+
+MAIN
+Raw filename: vehguard-browser-evidence (16).json
+Bytes: 339767169
+SHA256: 5539b473b98461eef40b51596f88ff17de17a1f9e0d2d6ee8e97b2a36ebaa5b2
+Export version: 3.0.0
+User agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
+Complete: True; interruption: None; planned trials: 140
+Existing validation report: vehguard_main_validation.json; status: PASS; trials: 140; comparisons: 105840; mismatches: 0
+Raw hash freshly checked; validator not rerun in this documentation step.
+
+SENSITIVITY
+Raw filename: vehguard-browser-evidence(1).json
+Bytes: 144736041
+SHA256: 5ac781b0916bfa78cd8e8f4b35e48ecffccfad903f2f71191017a8f00cd42aca
+Export version: 3.0.0
+User agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
+Complete: True; interruption: None; planned trials: 60
+Existing validation report: vehguard_sensitivity_validation.json; status: PASS; trials: 60; comparisons: 45360; mismatches: 0
+Raw hash freshly checked; validator not rerun in this documentation step.
+
+DELAY
+Raw filename: vehguard-browser-evidence (1)(2).json
+Bytes: 86774221
+SHA256: b98d6382fba3d870fe41bba6691d50a066f955b55389b2c2cf9517cccd338e75
+Export version: 3.0.0
+User agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
+Complete: True; interruption: None; planned trials: 36
+Existing validation report: vehguard_delay_validation.json; status: PASS; trials: 36; comparisons: 27216; mismatches: 0
+Raw hash freshly checked; validator not rerun in this documentation step.
+
+Relevant source member SHA256:
+76c2bb77dc3e249ca0dd4fd5f3aa841b3d6e81126d636a1a22dddbdd4a863cfb  components/research/BrowserResearchLab.jsx
+a3b29290005efbaa507d4abac17de88e9a1bd7497f7c37b3465b62457ede8f75  lib/research/researchTrace.js
+4fd8663a86559b9d453b0f76e2c9dea9fa75699e7545ac67a42879f197da9d8e  lib/research/researchPlan.js
+50f97c23cb22f0eeccdfca80bac8698dc79279270f3c3ed70cb8dbcc13468e3d  lib/research/researchMetrics.js
+0b46deaa0d68a8073be5ed74cbc7a5f53469982b16809699a0ba1d56dee693f4  lib/telemetry/model.js
+eb4387ab1cfb05806fd39b8d3b701aae68158db4df40248810d49b8ef3f735fd  validation/validate_signals.py
+53bdeeb6d62ba94069b01683d7cf890172bcad5d1c0e59c3be0088edee1eca33  validation/PROTOCOL_V18.md
+218a9080fcae96cfef930d9fd879e289b38820fccbc93b3111046e07b2cf32cc  package.json

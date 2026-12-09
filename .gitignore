@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+/vehguard-browser-evidence*.json
+/vehguard_review_final/*_evidence.txt
+/vehguard_review_final/full_study_check.json
+/decoded*.json

@@ -1,0 +1,33 @@
+import json, hashlib, mmap, re, sys
+from pathlib import Path
+S=['speed','steering','acceleration','assist','battery','temperature','range']; P=['connection','global','specific']; ORDER=[(p,s) for p in P for s in S]; F=['sourceMs','sequence','accepted','connected']
+def dump(x): return json.dumps(x,separators=(',',':'),allow_nan=False)
+def digest(x): return hashlib.sha256(json.dumps(x,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
+def pack(t):
+ o=t['observations']; assert len(o)%21==0; frames=[]
+ for i in range(0,len(o),21):
+  g=o[i:i+21]; a,b=g[0]['renderedAt'],g[0]['at']; v=[]
+  for x,(p,s) in zip(g,ORDER):
+   assert set(x)=={'renderedAt','at','policy','signal',*F} and (x['policy'],x['signal'],x['renderedAt'],x['at'])==(p,s,a,b)
+   v.append([x[k] for k in F])
+  frames.append([a,b,v])
+ return {**{k:v for k,v in t.items() if k!='observations'},'frames':frames}
+def unpack(t):
+ return {**{k:v for k,v in t.items() if k!='frames'},'observations':[dict(renderedAt=a,at=b,policy=p,signal=s,**dict(zip(F,x))) for a,b,v in t['frames'] for (p,s),x in zip(ORDER,v)]}
+def encode(src,dst):
+ h=hashlib.file_digest(src.open('rb'),'sha256').hexdigest(); ids=[]
+ with src.open('rb') as f,mmap.mmap(f.fileno(),0,access=mmap.ACCESS_READ) as m,dst.open('w') as out:
+  starts=[x.start() for x in re.finditer(rb'\{"config":\{"target":',m)]; meta=json.loads(m[:starts[0]]+b']}'); assert len(starts)==meta['plannedTrials'] and meta['complete']
+  out.write(dump(dict(format='vehguard-frame-v1',metadata=meta,original_sha256=h,order=ORDER,fields=F))+'\n')
+  for i,a in enumerate(starts):
+   b=starts[i+1]-1 if i+1<len(starts) else len(m)-2; t=json.loads(m[a:b].rstrip()); p=pack(t); restored=unpack(p); assert restored==t; dh=digest(t); assert digest(restored)==dh
+   out.write(dump(dict(trial_sha256=dh,trial=p))+'\n'); ids.append([t['config']['configurationId'],t['scenario'],t['seed'],dh])
+ return dict(original=src.name,original_sha256=h,compact=dst.name,compact_sha256=hashlib.file_digest(dst.open('rb'),'sha256').hexdigest(),trials=len(ids),bytes=dst.stat().st_size,trial_hashes=ids)
+def decode(src,dst):
+ with src.open() as f,dst.open('w') as out:
+  h=json.loads(next(f)); assert h['order']==[list(x) for x in ORDER] and h['fields']==F; meta=h['metadata']; n=0; out.write(dump({k:v for k,v in meta.items() if k!='trials'})[:-1]+',"trials":[')
+  for line in f:
+   r=json.loads(line); t=unpack(r['trial']); assert digest(t)==r['trial_sha256']; out.write((',' if n else '')+dump(t)); n+=1
+  out.write(']}'); assert n==meta['plannedTrials']
+if __name__=='__main__':
+ mode,src,dst=sys.argv[1:]; (encode if mode=='encode' else decode)(Path(src),Path(dst))

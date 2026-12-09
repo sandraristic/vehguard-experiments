@@ -1,0 +1,4 @@
+study,trials,rows,max_observation_interval_ms,sha256,validation
+main,140,8820,200.0,5539b473b98461eef40b51596f88ff17de17a1f9e0d2d6ee8e97b2a36ebaa5b2,PASS
+sensitivity,60,3780,266.70000000018626,5ac781b0916bfa78cd8e8f4b35e48ecffccfad903f2f71191017a8f00cd42aca,PASS
+delay,36,2268,300.0,b98d6382fba3d870fe41bba6691d50a066f955b55389b2c2cf9517cccd338e75,PASS

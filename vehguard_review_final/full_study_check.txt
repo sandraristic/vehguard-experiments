@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "execution_note": "Main and threshold completed in first invocation; delay completed separately after first invocation timed out. This consolidated report transcribes successful dataset summaries.",
+  "scope": "Original and compact byte hashes, metadata, trial identity and semantic hashes, equality with original objects, and per-trial numerical revalidation. Not source provenance or physical paint validation.",
+  "datasets": [
+    {
+      "file": "main_evidence.txt",
+      "trials": 140,
+      "rows": 8820,
+      "comparisons": 105840,
+      "mismatches": 0,
+      "original_sha256": "5539b473b98461eef40b51596f88ff17de17a1f9e0d2d6ee8e97b2a36ebaa5b2",
+      "compact_sha256": "15e56f7cadf313450dcb95434f0c1fa33a9b91b80bffba33139fe14d933b9e42",
+      "status": "PASS"
+    },
+    {
+      "file": "threshold_evidence.txt",
+      "trials": 60,
+      "rows": 3780,
+      "comparisons": 45360,
+      "mismatches": 0,
+      "original_sha256": "5ac781b0916bfa78cd8e8f4b35e48ecffccfad903f2f71191017a8f00cd42aca",
+      "compact_sha256": "e3782a39146e0736d0aa768e8dd61f267f476efc055b41f7a4f29be5cf42791d",
+      "status": "PASS"
+    },
+    {
+      "file": "delay_evidence.txt",
+      "trials": 36,
+      "rows": 2268,
+      "comparisons": 27216,
+      "mismatches": 0,
+      "original_sha256": "b98d6382fba3d870fe41bba6691d50a066f955b55389b2c2cf9517cccd338e75",
+      "compact_sha256": "f8e0852a98784ce151cf023e54ded358d63fd8478bf04c7f3a3bcd7dc9d65bb2",
+      "status": "PASS"
+    }
+  ],
+  "total_trials": 236,
+  "total_rows": 14868,
+  "total_comparisons": 178416,
+  "total_mismatches": 0
+}
